@@ -6,15 +6,18 @@ use App\Models\Category;
 use App\Models\Tag;
 use App\Models\Contact;
 use App\Http\Requests\StoreContactRequest;
+use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $categories = Category::all();
         $tags = Tag::all();
 
-        return view('contact.index', compact('categories', 'tags'));
+        $contact = $request->query();
+
+        return view('contact.index', compact('categories', 'tags', 'contact'));
     }
 
     public function confirm(StoreContactRequest $request)
