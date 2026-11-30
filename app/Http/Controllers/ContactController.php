@@ -34,14 +34,14 @@ class ContactController extends Controller
     {
         $validated = $request->validated();
 
-        $tag_ids = $validated['tag_ids'] ?? []; //タグIDをとりだす
-        unset($validated['tag_ids']); //contactsテーブルに存在しない項目を除外(tags_id)
+        $tag_ids = $validated['tag_ids'] ?? [];
+        unset($validated['tag_ids']);
 
         $contact = Contact::create($validated);
 
-        $contact->tags()->attach($tag_ids); //中間テーブルにタグを登録
+        $contact->tags()->attach($tag_ids);
 
-        return redirect()->route('contacts.thanks');
+        return redirect()->route('contact.thanks');
 
     }
 
