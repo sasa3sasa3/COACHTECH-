@@ -124,7 +124,15 @@ sail artisan migrate --seed
 sail artisan migrate:fresh --seed
 ```
 
-### 7. アプリケーションにアクセス
+### 7. フロントエンドの起動
+
+```bash
+sail npm run dev
+```
+
+`sail npm run dev`は実行したままにしておく必要があります。
+
+### 8. アプリケーションにアクセス
 
 | 画面 | URL |
 |---|---|
@@ -150,6 +158,7 @@ sail artisan migrate:fresh --seed
 - phpMyAdmin
 - Laravel Fortify
 - PHPUnit
+- Tailwind CSS
 
 ## APIエンドポイント一覧
 
