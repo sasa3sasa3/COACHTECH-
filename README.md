@@ -157,12 +157,11 @@ APIの基本URL：http://localhost/api/v1
 
 | メソッド | パス | 機能 |
 |---|---|---|
-| GET | `/contacts` | お問い合わせ一覧取得 |
-| POST | `/contacts` | お問い合わせ登録 |
-| GET | `/contacts/{contact}` | お問い合わせ詳細取得 |
-| PUT | `/contacts/{contact}` | お問い合わせ更新 |
-| PATCH | `/contacts/{contact}` | お問い合わせ部分更新 |
-| DELETE | `/contacts/{contact}` | お問い合わせ削除 |
+| GET | /contacts | お問い合わせ一覧取得 |
+| POST | /contacts | お問い合わせ登録 |
+| GET | /contacts/{contact} | お問い合わせ詳細取得 |
+| PUT | /contacts/{contact} | お問い合わせ更新 |
+| DELETE | /contacts/{contact} | お問い合わせ削除 |
 
 ## 開発環境URL
 
