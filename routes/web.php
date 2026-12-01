@@ -15,6 +15,7 @@ Route::get('/thanks', [ContactController::class, 'thanks'])->name('contact.thank
 Route::middleware('auth')->group(function () {
     // 管理画面
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
+    Route::get('/contacts/export', [AdminController::class, 'export'])->name('admin.contact.export');
     Route::get('/admin/contacts/{contact}', [AdminController::class, 'show'])->name('admin.contact.show');
     Route::delete('/admin/contacts/{contact}', [AdminController::class, 'destroy'])->name('admin.contact.destroy');
 

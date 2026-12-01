@@ -7,6 +7,7 @@ use App\Models\Contact;
 use App\Models\Category;
 use App\Models\Tag;
 use App\Http\Requests\IndexContactRequest;
+use App\Http\Requests\ExportContactRequest;
 
 class AdminController extends Controller
 {
@@ -37,6 +38,65 @@ class AdminController extends Controller
         $contact->delete();
 
         return redirect()->route('admin.index');
+    }
+
+    // CSV出力
+    public function export(ExportContactRequest $request)
+    {
+        $contacts = Contact::with('category')
+            ->keywordSearch($request->keyword)
+            ->genderSearch($request->gender)
+            ->categorySearch($request->category_id)
+            ->dateSearch($request->date)
+            ->latest()
+            ->get();
+
+        return response()->streamDownload(function () use ($contacts) {
+            $file = fopen('php://output', 'w');
+
+            fwrite($file, "\xEF\xBB\xBF");
+
+
+            fputcsv($file, [
+                'ID',
+                '氏名',
+                '性別',
+                'メール',
+                '電話',
+                '住所',
+                '建物',
+                'カテゴリ',
+                '内容',
+                '作成日時',
+            ]);
+
+            foreach ($contacts as $contact) {
+                if ($contact->gender == 1) {
+                    $gender = '男性';
+                } elseif ($contact->gender == 2) {
+                    $gender = '女性';
+                } else {
+                    $gender = 'その他';
+                }
+
+                fputcsv($file, [
+                    $contact->id,
+                    $contact->last_name . ' ' . $contact->first_name,
+                    $gender,
+                    $contact->email,
+                    $contact->tel,
+                    $contact->address,
+                    $contact->building,
+                    $contact->category->content,
+                    $contact->detail,
+                    $contact->created_at,
+                ]);
+            }
+
+            fclose($file);
+        }, 'contacts_' . now()->format('Ymd_His') . '.csv', [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
     }
 
 }
