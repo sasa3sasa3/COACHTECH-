@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Api\V1;
 
-use App\Models\Contact;
 use App\Models\Category;
+use App\Models\Contact;
 use App\Models\Tag;
 use Database\Seeders\CategorySeeder;
 use Database\Seeders\TagSeeder;
@@ -72,7 +72,7 @@ class ContactApiTest extends TestCase
         $response->assertJsonStructure([
             'data' => [
                 'id',
-                'category' => ['id', 'content', ],
+                'category' => ['id', 'content'],
                 'tags',
             ],
         ]);
@@ -159,7 +159,6 @@ class ContactApiTest extends TestCase
 
         $response->assertNoContent();
 
-
         $this->assertDatabaseMissing('contacts', [
             'id' => $contact->id,
         ]);
@@ -193,21 +192,21 @@ class ContactApiTest extends TestCase
         $response->assertUnprocessable();
     }
 
-    public function test_存在しないIDを指定すると詳細取得時に404を返す(): void
+    public function test_存在しない_i_dを指定すると詳細取得時に404を返す(): void
     {
         $response = $this->getJson('/api/v1/contacts/99999');
 
         $response->assertNotFound();
     }
 
-    public function test_存在しないIDを指定すると更新時に404を返す(): void
+    public function test_存在しない_i_dを指定すると更新時に404を返す(): void
     {
         $response = $this->putJson('/api/v1/contacts/99999', []);
 
         $response->assertNotFound();
     }
 
-    public function test_存在しないIDを指定すると削除時に404を返す(): void
+    public function test_存在しない_i_dを指定すると削除時に404を返す(): void
     {
         $response = $this->deleteJson('/api/v1/contacts/99999');
 

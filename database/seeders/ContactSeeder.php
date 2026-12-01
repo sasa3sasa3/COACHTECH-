@@ -2,17 +2,15 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Contact;
 use App\Models\Tag;
-
+use Illuminate\Database\Seeder;
 
 class ContactSeeder extends Seeder
 {
     public function run(): void
     {
-        //contactsテーブルに20件のダミーデータを投入する。
+        // contactsテーブルに20件のダミーデータを投入する。
         $contacts = Contact::factory()->count(20)->create();
 
         foreach ($contacts as $contact) {

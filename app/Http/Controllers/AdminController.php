@@ -2,16 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Contact;
-use App\Models\Category;
-use App\Models\Tag;
-use App\Http\Requests\IndexContactRequest;
 use App\Http\Requests\ExportContactRequest;
+use App\Http\Requests\IndexContactRequest;
+use App\Models\Category;
+use App\Models\Contact;
+use App\Models\Tag;
 
 class AdminController extends Controller
 {
-    //管理画面（一覧）
+    // 管理画面（一覧）
     public function index(IndexContactRequest $request)
     {
         $contacts = Contact::with(['category', 'tags'])
@@ -27,7 +26,7 @@ class AdminController extends Controller
         return view('admin.index', compact('contacts', 'categories', 'tags'));
     }
 
-    //お問い合わせ詳細ページ
+    // お問い合わせ詳細ページ
     public function show(Contact $contact)
     {
         return view('admin.show', compact('contact'));
@@ -56,7 +55,6 @@ class AdminController extends Controller
 
             fwrite($file, "\xEF\xBB\xBF");
 
-
             fputcsv($file, [
                 'ID',
                 '氏名',
@@ -81,7 +79,7 @@ class AdminController extends Controller
 
                 fputcsv($file, [
                     $contact->id,
-                    $contact->last_name . ' ' . $contact->first_name,
+                    $contact->last_name.' '.$contact->first_name,
                     $gender,
                     $contact->email,
                     $contact->tel,
@@ -94,9 +92,8 @@ class AdminController extends Controller
             }
 
             fclose($file);
-        }, 'contacts_' . now()->format('Ymd_His') . '.csv', [
+        }, 'contacts_'.now()->format('Ymd_His').'.csv', [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
     }
-
 }

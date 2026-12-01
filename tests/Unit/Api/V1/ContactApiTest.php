@@ -157,7 +157,7 @@ class ContactApiTest extends TestCase
         $response->assertJsonValidationErrors(['address']);
     }
 
-    public function test_作成するとき存在しないカテゴリーIDならバリデーションエラーになる(): void
+    public function test_作成するとき存在しないカテゴリー_i_dならバリデーションエラーになる(): void
     {
         $data = $this->validData();
         $data['category_id'] = 999;
@@ -179,7 +179,7 @@ class ContactApiTest extends TestCase
         $response->assertJsonValidationErrors(['detail']);
     }
 
-    public function test_存在しないタグIDならバリデーションエラーになる(): void
+    public function test_存在しないタグ_i_dならバリデーションエラーになる(): void
     {
         $data = $this->validData();
         $data['tag_ids'] = [999];
@@ -190,4 +190,3 @@ class ContactApiTest extends TestCase
         $response->assertJsonValidationErrors(['tag_ids.0']);
     }
 }
-

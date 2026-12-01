@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
-use App\Models\Tag;
-use App\Models\Contact;
 use App\Http\Requests\StoreContactRequest;
+use App\Models\Category;
+use App\Models\Contact;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 
 class ContactController extends Controller
@@ -25,7 +25,7 @@ class ContactController extends Controller
         $validated = $request->validated();
         $category = Category::findOrFail($request->category_id);
         $tags = Tag::whereIn('id', $validated['tag_ids'] ?? [])->get();
-        
+
         return view('contact.confirm', compact('validated', 'category', 'tags'));
 
     }
